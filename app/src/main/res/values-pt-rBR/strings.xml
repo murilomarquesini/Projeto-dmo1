@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+
+    <string name="app_name">Tempero</string>
+    <string name="app_slogan">Sua cozinha, suas possibilidades.</string>
+    <string name="home_greeting">O que vamos cozinhar hoje?</string>
+    <string name="search_hint">Buscar receitas</string>
+    <string name="favorites_title">Favoritos</string>
+    <string name="ingredients_title">Meus ingredientes</string>
+    <string name="add_recipe">Cadastrar receita</string>
+    <string name="save_recipe">Salvar</string>
+    <string name="delete_recipe">Excluir</string>
+    <string name="share_recipe">Compartilhar</string>
+    <string name="empty_favorites">Você ainda não tem receitas favoritas.</string>
+    <string name="no_results">Nenhuma receita encontrada.</string>
+    <string name="loading">Carregando…</string>
+    <string name="error_message">Algo deu errado. Tente novamente.</string>
+    <string name="featured_title">Receitas em destaque</string>
+    <string name="recipe_image_description">Foto da receita</string>
+
+</resources>

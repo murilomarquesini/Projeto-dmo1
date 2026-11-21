@@ -1,0 +1,15 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Tempero" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/verde_salvia</item>
+        <item name="colorOnPrimary">@color/grafite</item>
+        <item name="colorSecondary">@color/verde_floresta</item>
+        <item name="colorOnSecondary">@color/creme</item>
+        <item name="colorTertiary">@color/terracota</item>
+        <item name="colorOnTertiary">@color/grafite</item>
+        <item name="android:colorBackground">@color/grafite</item>
+        <item name="colorOnBackground">@color/creme</item>
+        <item name="colorSurface">@color/grafite</item>
+        <item name="colorOnSurface">@color/creme</item>
+    </style>
+</resources>
