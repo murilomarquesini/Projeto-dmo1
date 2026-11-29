@@ -1,19 +1,41 @@
-
 <resources>
     <string name="app_name">Tempero</string>
     <string name="app_slogan">Your kitchen, your possibilities.</string>
-    <string name="home_greeting">What shall we cook today?</string>
     <string name="search_hint">Search recipes</string>
     <string name="favorites_title">Favorites</string>
-    <string name="ingredients_title">My ingredients</string>
+    <string name="visit_channel">Receitas de Pai channel</string>
     <string name="add_recipe">Add recipe</string>
+    <string name="edit_recipe">Edit recipe</string>
     <string name="save_recipe">Save</string>
     <string name="delete_recipe">Delete</string>
+    <string name="cancel">Cancel</string>
     <string name="share_recipe">Share</string>
+    <string name="watch_on_youtube">Watch on YouTube</string>
+    <string name="favorite_add">Add to favorites</string>
+    <string name="favorite_remove">Remove from favorites</string>
+    <string name="ingredients_label">Ingredients</string>
+    <string name="preparation_label">Directions</string>
+    <string name="category_label">Category</string>
+    <string name="category_sweet">Sweet</string>
+    <string name="category_savory">Savory</string>
+    <string name="category_other">Other</string>
+    <string name="name_hint">Recipe name</string>
+    <string name="ingredients_hint">Ingredients (one per line)</string>
+    <string name="preparation_hint">Directions</string>
+    <string name="video_link_hint">Video link (optional)</string>
+    <string name="choose_photo">Choose photo</string>
+    <string name="error_required">This field is required.</string>
+    <string name="error_invalid_link">Enter a valid link.</string>
+    <string name="error_open_link">No app found to open this link.</string>
+    <string name="error_open_image">Could not keep access to this photo.</string>
+    <string name="recipe_saved">Recipe saved.</string>
+    <string name="recipe_deleted">Recipe deleted.</string>
+    <string name="delete_confirm_title">Delete recipe?</string>
+    <string name="delete_confirm_message">\"%1$s\" will be permanently removed.</string>
+    <string name="share_chooser_title">Share recipe with</string>
+    <string name="share_message">%1$s\n\nIngredients:\n%2$s</string>
+    <string name="share_video_line">Watch: %1$s</string>
     <string name="empty_favorites">You have no favorite recipes yet.</string>
     <string name="no_results">No recipes found.</string>
-    <string name="loading">Loading…</string>
-    <string name="error_message">Something went wrong. Please try again.</string>
-    <string name="featured_title">Featured recipes</string>
     <string name="recipe_image_description">Recipe photo</string>
 </resources>

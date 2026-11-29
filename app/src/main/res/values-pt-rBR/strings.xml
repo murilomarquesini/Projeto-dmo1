@@ -1,22 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <resources>
-
     <string name="app_name">Tempero</string>
     <string name="app_slogan">Sua cozinha, suas possibilidades.</string>
-    <string name="home_greeting">O que vamos cozinhar hoje?</string>
     <string name="search_hint">Buscar receitas</string>
     <string name="favorites_title">Favoritos</string>
-    <string name="ingredients_title">Meus ingredientes</string>
+    <string name="visit_channel">Canal Receitas de Pai</string>
     <string name="add_recipe">Cadastrar receita</string>
+    <string name="edit_recipe">Editar receita</string>
     <string name="save_recipe">Salvar</string>
     <string name="delete_recipe">Excluir</string>
+    <string name="cancel">Cancelar</string>
     <string name="share_recipe">Compartilhar</string>
+    <string name="watch_on_youtube">Assistir no YouTube</string>
+    <string name="favorite_add">Favoritar</string>
+    <string name="favorite_remove">Desfavoritar</string>
+    <string name="ingredients_label">Ingredientes</string>
+    <string name="preparation_label">Modo de preparo</string>
+    <string name="category_label">Categoria</string>
+    <string name="category_sweet">Doce</string>
+    <string name="category_savory">Salgado</string>
+    <string name="category_other">Outra</string>
+    <string name="name_hint">Nome da receita</string>
+    <string name="ingredients_hint">Ingredientes (um por linha)</string>
+    <string name="preparation_hint">Modo de preparo</string>
+    <string name="video_link_hint">Link do vídeo (opcional)</string>
+    <string name="choose_photo">Escolher foto</string>
+    <string name="error_required">Este campo é obrigatório.</string>
+    <string name="error_invalid_link">Informe um link válido.</string>
+    <string name="error_open_link">Nenhum aplicativo encontrado para abrir este link.</string>
+    <string name="error_open_image">Não foi possível manter o acesso a esta foto.</string>
+    <string name="recipe_saved">Receita salva.</string>
+    <string name="recipe_deleted">Receita excluída.</string>
+    <string name="delete_confirm_title">Excluir receita?</string>
+    <string name="delete_confirm_message">\"%1$s\" será removida definitivamente.</string>
+    <string name="share_chooser_title">Compartilhar receita com</string>
+    <string name="share_message">%1$s\n\nIngredientes:\n%2$s</string>
+    <string name="share_video_line">Assista: %1$s</string>
     <string name="empty_favorites">Você ainda não tem receitas favoritas.</string>
     <string name="no_results">Nenhuma receita encontrada.</string>
-    <string name="loading">Carregando…</string>
-    <string name="error_message">Algo deu errado. Tente novamente.</string>
-    <string name="featured_title">Receitas em destaque</string>
     <string name="recipe_image_description">Foto da receita</string>
-
 </resources>

@@ -1,21 +1,16 @@
 package br.com.tempero.model
 
-import com.google.gson.annotations.SerializedName
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 
+@Entity(tableName = "receitas")
 data class Receita(
-    val id: Int,
-
-    @SerializedName("receita") val nome: String,
-    @SerializedName("ingredientes") val ingredientes: String?,
-    @SerializedName("modo_preparo") val modoPreparo: String?,
-    @SerializedName("link_imagem") val imagemUrl: String?,
-    @SerializedName("tipo") val categoria: String?,
-    @SerializedName("IngredientesBase") val ingredientesBase: List<IngredientesBase>?
-)
-
-data class IngredientesBase(
-    val id: Int,
-
-    @SerializedName("nomesIngrediente") val nomes: List<String>,
-    @SerializedName("receita_id") val receitaId: Int
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,
+    val nome: String,
+    val categoria: String,
+    val ingredientes: String,
+    val modoPreparo: String,
+    val imagemUri: String? = null,
+    val linkVideo: String? = null,
+    val favorita: Boolean = false
 )

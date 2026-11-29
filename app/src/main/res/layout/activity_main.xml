@@ -5,21 +5,14 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guidelineCenter"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.5" />
+    tools:context=".ui.MainActivity">
 
     <TextView
         android:id="@+id/tvAppName"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="16dp"
         android:layout_marginEnd="24dp"
         android:text="@string/app_name"
         android:textColor="?attr/colorPrimary"
@@ -40,18 +33,6 @@
         app:layout_constraintStart_toStartOf="@id/tvAppName"
         app:layout_constraintTop_toBottomOf="@id/tvAppName" />
 
-    <TextView
-        android:id="@+id/tvGreeting"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="@string/home_greeting"
-        android:textColor="?attr/colorOnSurface"
-        android:textSize="20sp"
-        app:layout_constraintEnd_toEndOf="@id/tvAppName"
-        app:layout_constraintStart_toStartOf="@id/tvAppName"
-        app:layout_constraintTop_toBottomOf="@id/tvSlogan" />
-
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilSearch"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
@@ -61,39 +42,16 @@
         android:hint="@string/search_hint"
         app:layout_constraintEnd_toEndOf="@id/tvAppName"
         app:layout_constraintStart_toStartOf="@id/tvAppName"
-        app:layout_constraintTop_toBottomOf="@id/tvGreeting">
+        app:layout_constraintTop_toBottomOf="@id/tvSlogan">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etSearch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:focusable="false"
-            android:inputType="none" />
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1" />
     </com.google.android.material.textfield.TextInputLayout>
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnFavorites"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="8dp"
-        android:text="@string/favorites_title"
-        app:layout_constraintEnd_toStartOf="@id/guidelineCenter"
-        app:layout_constraintStart_toStartOf="@id/tvAppName"
-        app:layout_constraintTop_toBottomOf="@id/tilSearch" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnIngredients"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="16dp"
-        android:text="@string/ingredients_title"
-        app:layout_constraintEnd_toEndOf="@id/tvAppName"
-        app:layout_constraintStart_toEndOf="@id/guidelineCenter"
-        app:layout_constraintTop_toBottomOf="@id/tilSearch" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAddRecipe"
@@ -103,29 +61,52 @@
         android:text="@string/add_recipe"
         app:layout_constraintEnd_toEndOf="@id/tvAppName"
         app:layout_constraintStart_toStartOf="@id/tvAppName"
-        app:layout_constraintTop_toBottomOf="@id/btnFavorites" />
+        app:layout_constraintTop_toBottomOf="@id/tilSearch" />
 
-    <TextView
-        android:id="@+id/tvFeaturedTitle"
-        android:layout_width="0dp"
+    <com.google.android.material.chip.Chip
+        android:id="@+id/chipFavorites"
+        style="@style/Widget.Material3.Chip.Filter"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="@string/featured_title"
-        android:textColor="?attr/colorOnSurface"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="@id/tvAppName"
+        android:layout_marginTop="8dp"
+        android:checkable="true"
+        android:text="@string/favorites_title"
         app:layout_constraintStart_toStartOf="@id/tvAppName"
         app:layout_constraintTop_toBottomOf="@id/btnAddRecipe" />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnChannel"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/visit_channel"
+        app:layout_constraintBottom_toBottomOf="@id/chipFavorites"
+        app:layout_constraintEnd_toEndOf="@id/tvAppName"
+        app:layout_constraintTop_toTopOf="@id/chipFavorites" />
+
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvFeatured"
+        android:id="@+id/rvReceitas"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvFeaturedTitle" />
+        app:layout_constraintTop_toBottomOf="@id/chipFavorites" />
+
+    <TextView
+        android:id="@+id/tvEmpty"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="16sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/rvReceitas"
+        app:layout_constraintEnd_toEndOf="@id/tvAppName"
+        app:layout_constraintStart_toStartOf="@id/tvAppName"
+        app:layout_constraintTop_toTopOf="@id/rvReceitas" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
