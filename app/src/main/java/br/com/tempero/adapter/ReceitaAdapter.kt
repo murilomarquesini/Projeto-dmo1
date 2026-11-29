@@ -3,15 +3,17 @@ package br.com.tempero.adapter
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import br.com.tempero.databinding.ItemReceitaBinding
+import br.com.tempero.model.Categoria
 import br.com.tempero.model.Receita
 import com.bumptech.glide.Glide
 
 class ReceitaAdapter(
-    private var recipes: List<Receita> = emptyList(),
-    private val onRecipeClick: (Receita) -> Unit
-) : RecyclerView.Adapter<ReceitaAdapter.ReceitaViewHolder>() {
+    private val aoClicarNaReceita: (Receita) -> Unit
+) : ListAdapter<Receita, ReceitaAdapter.ReceitaViewHolder>(ComparadorReceita) {
 
     class ReceitaViewHolder(val binding: ItemReceitaBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -24,21 +26,25 @@ class ReceitaAdapter(
     }
 
     override fun onBindViewHolder(holder: ReceitaViewHolder, position: Int) {
-        val recipe = recipes[position]
+        val receita = getItem(position)
+        val rotuloCategoria = holder.itemView.context.getString(
+            Categoria.deNome(receita.categoria).rotulo
+        )
         with(holder.binding) {
-            tvRecipeName.text = recipe.nome
-            tvRecipeCategory.text = recipe.categoria.orEmpty()
-            tvRecipeCategory.visibility =
-                if (recipe.categoria.isNullOrBlank()) View.GONE else View.VISIBLE
-            Glide.with(ivRecipeImage).load(recipe.imagemUrl).centerCrop().into(ivRecipeImage)
+            tvRecipeName.text = receita.nome
+            tvRecipeCategory.text = rotuloCategoria
+            tvRecipeCategory.visibility = View.VISIBLE
+            Glide.with(ivRecipeImage)
+                .load(receita.imagemUri)
+                .centerCrop()
+                .into(ivRecipeImage)
         }
-        holder.itemView.setOnClickListener { onRecipeClick(recipe) }
+        holder.itemView.setOnClickListener { aoClicarNaReceita(receita) }
     }
 
-    override fun getItemCount(): Int = recipes.size
+}
 
-    fun updateRecipes(newRecipes: List<Receita>) {
-        recipes = newRecipes
-        notifyDataSetChanged()
-    }
+private object ComparadorReceita : DiffUtil.ItemCallback<Receita>() {
+    override fun areItemsTheSame(antiga: Receita, nova: Receita) = antiga.id == nova.id
+    override fun areContentsTheSame(antiga: Receita, nova: Receita) = antiga == nova
 }
