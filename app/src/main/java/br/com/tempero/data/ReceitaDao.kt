@@ -7,6 +7,7 @@ import androidx.room.Query
 import androidx.room.Update
 import br.com.tempero.model.Receita
 import kotlinx.coroutines.flow.Flow
+import androidx.room.OnConflictStrategy
 
 @Dao
 interface ReceitaDao {
@@ -31,4 +32,7 @@ interface ReceitaDao {
 
     @Delete
     suspend fun excluir(receita: Receita)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun importarReceitas(receitas: List<Receita>)
 }

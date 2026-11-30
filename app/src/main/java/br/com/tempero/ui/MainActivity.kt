@@ -1,5 +1,6 @@
 package br.com.tempero.ui
 
+import br.com.tempero.ui.ingredientes.IngredientesActivity
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -16,6 +17,10 @@ import br.com.tempero.data.AppDatabase
 import br.com.tempero.databinding.ActivityMainBinding
 import br.com.tempero.model.Receita
 import kotlinx.coroutines.launch
+import br.com.tempero.repository.ReceitaRepository
+import android.widget.Toast
+import android.util.Log
+import kotlinx.coroutines.CancellationException
 
 class MainActivity : AppCompatActivity() {
 
@@ -35,6 +40,7 @@ class MainActivity : AppCompatActivity() {
         configurarBotoes()
         configurarFiltros()
         observarReceitas()
+        carregarReceitasApi()
     }
 
     private fun configurarLista() {
@@ -45,9 +51,18 @@ class MainActivity : AppCompatActivity() {
 
     private fun configurarBotoes() {
         binding.btnAddRecipe.setOnClickListener {
-            startActivity(Intent(this, CadastroActivity::class.java))
+            startActivity(
+                Intent(this, CadastroActivity::class.java)
+            )
         }
-        binding.btnChannel.setOnClickListener { abrirLink(URL_CANAL) }
+        binding.btnChannel.setOnClickListener {
+            abrirLink(URL_CANAL)
+        }
+        binding.btnIngredientes.setOnClickListener {
+            startActivity(
+                Intent(this, IngredientesActivity::class.java)
+            )
+        }
     }
 
     private fun configurarFiltros() {
@@ -87,5 +102,24 @@ class MainActivity : AppCompatActivity() {
         val intent = Intent(this, DetalheActivity::class.java)
         intent.putExtra(Extras.RECEITA_ID, receita.id)
         startActivity(intent)
+    }
+    private fun carregarReceitasApi() {
+        val dao = AppDatabase.obter(this).receitaDao()
+        val repository = ReceitaRepository(dao)
+        lifecycleScope.launch {
+            try {
+                repository.importarReceitasDaApi()
+                Log.d("TEMPERO_API", "Importação concluída")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("TEMPERO_API", "Erro na importação", e)
+                Toast.makeText(
+                    this@MainActivity,
+                    R.string.error_loading_recipes,
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
     }
 }
