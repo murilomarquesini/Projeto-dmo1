@@ -39,4 +39,18 @@
     <string name="empty_favorites">Você ainda não tem receitas favoritas.</string>
     <string name="no_results">Nenhuma receita encontrada.</string>
     <string name="recipe_image_description">Foto da receita</string>
+    <string name="error_loading_recipes">Erro ao carregar receitas</string>
+    <string name="ingredients_screen_title">Meus ingredientes</string>
+    <string name="ingredients_subtitle">O que você tem na sua cozinha?</string>
+    <string name="ingredient_hint">Digite um ingrediente</string>
+    <string name="add_ingredient">Adicionar</string>
+    <string name="find_recipes">Encontrar receitas</string>
+    <string name="clear_ingredients">Limpar ingredientes</string>
+    <string name="compatible_recipes">Receitas compatíveis</string>
+    <string name="recipe_match">%1$d%% de compatibilidade</string>
+    <string name="missing_ingredients">Faltam: %1$s</string>
+    <string name="all_ingredients_available">Você possui todos os ingredientes!</string>
+    <string name="empty_ingredients">Adicione pelo menos um ingrediente</string>
+    <string name="duplicate_ingredient">Ingrediente já adicionado</string>
+    <string name="no_compatible_recipes">Nenhuma receita compatível encontrada</string>
 </resources>

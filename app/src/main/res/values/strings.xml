@@ -38,4 +38,18 @@
     <string name="empty_favorites">You have no favorite recipes yet.</string>
     <string name="no_results">No recipes found.</string>
     <string name="recipe_image_description">Recipe photo</string>
+    <string name="error_loading_recipes">Error loading recipes</string>
+    <string name="ingredients_screen_title">My ingredients</string>
+    <string name="ingredients_subtitle">What do you have in your kitchen?</string>
+    <string name="ingredient_hint">Enter an ingredient</string>
+    <string name="add_ingredient">Add</string>
+    <string name="find_recipes">Find recipes</string>
+    <string name="clear_ingredients">Clear ingredients</string>
+    <string name="compatible_recipes">Compatible recipes</string>
+    <string name="recipe_match">%1$d%% match</string>
+    <string name="missing_ingredients">Missing: %1$s</string>
+    <string name="all_ingredients_available">You have all the ingredients!</string>
+    <string name="empty_ingredients">Add at least one ingredient</string>
+    <string name="duplicate_ingredient">Ingredient already added</string>
+    <string name="no_compatible_recipes">No compatible recipes found</string>
 </resources>

@@ -72,6 +72,16 @@
         android:checkable="true"
         android:text="@string/favorites_title"
         app:layout_constraintStart_toStartOf="@id/tvAppName"
+        app:layout_constraintTop_toBottomOf="@id/btnIngredientes" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnIngredientes"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/ingredients_screen_title"
+        app:layout_constraintStart_toStartOf="@id/tvAppName"
+        app:layout_constraintEnd_toEndOf="@id/tvAppName"
         app:layout_constraintTop_toBottomOf="@id/btnAddRecipe" />
 
     <com.google.android.material.button.MaterialButton
